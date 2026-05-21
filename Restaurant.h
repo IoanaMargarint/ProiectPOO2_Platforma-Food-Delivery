@@ -2,13 +2,15 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <memory>
 #include "Produs.h"
+#include "Utilizator.h"
 
 class Restaurant {
 private:
     std::string nume;
     std::string adresa;
-    std::vector<Produs*> meniu; 
+    std::vector<std::shared_ptr<Produs>> meniu;
 
 public:
     // constructor
@@ -23,10 +25,10 @@ public:
     // operator de atribuire
     Restaurant& operator=(const Restaurant& altul);
 
-    void adaugaProdus(Produs* p);
+    void adaugaProdus(std::shared_ptr<Produs> p);
     void afisare() const;
 
     // getter pt plasarea comenzii
-    const std::vector<Produs*>& getProduse() const { return meniu; }
+    const std::vector<std::shared_ptr<Produs>>& getProduse() const { return meniu; }
     std::string getNume() const { return nume; }
 };

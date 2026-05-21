@@ -3,40 +3,29 @@
 // constructor
 Restaurant::Restaurant(const std::string& nume, const std::string& adresa) : nume(nume), adresa(adresa) {}
 
-// destructor - elibereaza memoria pt fiecare produs din vector
+// destructor
 Restaurant::~Restaurant() {
-    for (Produs* p : meniu) {
-        delete p;
-    }
     meniu.clear();
 }
 
 // constructor de copiere
 Restaurant::Restaurant(const Restaurant& altul) : nume(altul.nume), adresa(altul.adresa) {
-    for (const Produs* p : altul.meniu) {
-        Produs* produsNou = new Produs(p->getNume(), p->getPret());
-        meniu.push_back(produsNou);
+    for (const auto& p : altul.meniu) {
+        meniu.push_back(std::make_shared<Produs>(*p));
     }
 }
 
 // operatorul = 
 Restaurant& Restaurant::operator=(const Restaurant& altul) {
-    if (this == &altul) {
-        return *this;
-    }
+    if (this != &altul) {
+        meniu.clear();
 
-    // stergem memoria veche
-    for (Produs* p : meniu) {
-        delete p;
-    }
-    meniu.clear();
-
-    // copiem datele noi
-    nume = altul.nume;
-    adresa = altul.adresa;
-    for (const Produs* p : altul.meniu) {
-        Produs* produsNou = new Produs(p->getNume(), p->getPret());
-        meniu.push_back(produsNou);
+        // copiem datele noi
+        nume = altul.nume;
+        adresa = altul.adresa;
+        for (const auto& p : altul.meniu) {
+            meniu.push_back(std::make_shared<Produs>(*p));
+        }
     }
 
     // obiectul curent
@@ -44,7 +33,7 @@ Restaurant& Restaurant::operator=(const Restaurant& altul) {
 }
 
 // adaugam produsul in meniul restaurantului
-void Restaurant::adaugaProdus(Produs* p) {
+void Restaurant::adaugaProdus(std::shared_ptr<Produs> p) {
     meniu.push_back(p);
 }
 
@@ -57,8 +46,8 @@ void Restaurant::afisare() const {
         std::cout << " (meniul este momentan gol)\n";
     } 
     else {
-        for(const Produs* p : meniu) {
-            std::cout << "  - " << *p << "\n";
+        for(const auto& p : meniu) {
+            std::cout << "  - " << p->getNume() << " (" << p->getPret() << " RON)\n";
         }
     }
     std::cout << "\n";

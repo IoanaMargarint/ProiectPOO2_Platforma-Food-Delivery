@@ -1,6 +1,8 @@
 #pragma once
 #include <iostream>
 #include <vector>
+#include <memory>
+#include "Repository.h"
 #include "Utilizator.h"
 #include "Restaurant.h"
 #include "Comanda.h"
@@ -11,10 +13,10 @@ class Meniu {
 private:
     static Meniu* instance;
 
-    std::vector<Utilizator*> utilizatori;
-    std::vector<Restaurant*> restaurante;
-    std::vector<Comanda*> comenzi;
-    std::vector<Evaluare*> recenzii;
+    Repository<Utilizator> repoUtilizatori;
+    Repository<Restaurant> repoRestaurante;
+    Repository<Comanda> repoComenzi;
+    Repository<Evaluare> repoRecenzii;
 
     Meniu(); // constructor privat
 
@@ -24,17 +26,18 @@ private:
     void meniuAfiseaza();
 
 public:
-    Meniu(const Meniu&) = delete;
-    Meniu& operator=(const Meniu&) = delete;
 
     static Meniu* getInstance();
 
     ~Meniu();
 
-    void adaugaUtilizator(Utilizator* u);
-    void adaugaRestaurant(Restaurant* r);
-    void adaugaComanda(Comanda* c);
-    void adaugaRecenzie(Evaluare* e);
+    void adaugaUtilizator(std::shared_ptr<Utilizator> u);
+    void adaugaRestaurant(std::shared_ptr<Restaurant> r);
+    void adaugaComanda(std::shared_ptr<Comanda> c);
+    void adaugaRecenzie(std::shared_ptr<Evaluare> e);
 
     void startMeniu();
+
+    void salveazaDate();
+    void incarcaDate();
 };

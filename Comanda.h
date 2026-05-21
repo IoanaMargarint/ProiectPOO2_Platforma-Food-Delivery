@@ -1,10 +1,12 @@
 #pragma once
 #include <iostream>
 #include <vector>
+#include <memory>
 #include "Produs.h"
 #include "Client.h"
 #include "Curier.h"
 #include "Restaurant.h"
+#include "Observer.h"
 
 class Comanda {
 private:
@@ -15,8 +17,11 @@ private:
     Curier* curier;
     Restaurant* restaurant;
 
-    std::vector<Produs*> cosCumparaturi;
+    std::vector<std::shared_ptr<Produs>> cosCumparaturi;
     double pretTotal;
+
+    std::string status;
+    std::vector<IObserver*> observeri;
 
 public:
     // constructor
@@ -25,13 +30,21 @@ public:
     // destructor
     ~Comanda();
 
-    Comanda(const Comanda&) = delete;
-    Comanda& operator=(const Comanda&) = delete;
-
-   void adaugaInCos(Produs* p);
+   void adaugaInCos(std::shared_ptr<Produs> p);
    void calculeazaTotal();
+
+   // reducere - lambda
+   void aplicaDiscount(double procent);
+
    void afisare() const;
 
    // getter pt id
    int getId() const { return idComanda; }
+
+   double getPretTotal() const { return pretTotal; }
+
+   // functii observer
+   void adaugaObserver(IObserver* obs);
+   void setStatus(const std::string& noulStatus);
+   void notificaObserveri(const std::string& mesaj) const;
 };

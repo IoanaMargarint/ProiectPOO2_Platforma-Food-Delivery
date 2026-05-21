@@ -10,3 +10,16 @@ void Curier::afisare() const {
 
     std::cout << " -> vehicul: " << vehicul << "\n";
 }
+
+nlohmann::json Curier::toJson() const {
+    return nlohmann::json{
+        {"tip", "curier"},
+        {"nume", nume},
+        {"telefon", telefon},
+        {"vehicul", vehicul}
+    };
+}
+
+void Curier::update(const std::string& mesaj) {
+    std::cout << "[Notificare aplicatie sofer - Curier " << nume << "]: " << mesaj << "\n";
+}

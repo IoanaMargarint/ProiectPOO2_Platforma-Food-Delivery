@@ -1,3 +1,5 @@
+#include <fstream>
+#include "json.hpp"
 #include "Meniu.h"
 #include "Client.h"
 #include "Curier.h"
@@ -18,21 +20,18 @@ Meniu* Meniu::getInstance() {
     return instance;
 }
 
-Meniu::~Meniu() {
-    for (Utilizator* u : utilizatori) delete u;
-    for (Restaurant* r : restaurante) delete r;
-    for (Comanda* c : comenzi) delete c;
-    for (Evaluare* e : recenzii) delete e;
-}
+Meniu::~Meniu() {}
 
-void Meniu::adaugaUtilizator(Utilizator* u) { utilizatori.push_back(u); }
-void Meniu::adaugaRestaurant(Restaurant* r) { restaurante.push_back(r); }
-void Meniu::adaugaComanda(Comanda* c) { comenzi.push_back(c); }
-void Meniu::adaugaRecenzie(Evaluare* e) { recenzii.push_back(e); }
+void Meniu::adaugaUtilizator(std::shared_ptr<Utilizator> u) { repoUtilizatori.adauga(u); }
+void Meniu::adaugaRestaurant(std::shared_ptr<Restaurant> r) { repoRestaurante.adauga(r); }
+void Meniu::adaugaComanda(std::shared_ptr<Comanda> c) { repoComenzi.adauga(c); }
+void Meniu::adaugaRecenzie(std::shared_ptr<Evaluare> e) { repoRecenzii.adauga(e); }
 
 
 // meniu principal
 void Meniu::startMeniu() {
+    incarcaDate();
+
     int optiune = 0;
     do {
         std::cout << "\nMENIU PRINCIPAL\n";
@@ -51,7 +50,10 @@ void Meniu::startMeniu() {
             case 2: meniuModifica(); break;
             case 3: meniuSterge();   break;
             case 4: meniuAfiseaza(); break;
-            case 0: std::cout << "va multumim ca ati folosit platforma noastra!\n"; break;
+            case 0: 
+                salveazaDate(); 
+                std::cout << "va multumim ca ati folosit platforma noastra!\n"; 
+                break;
             default: std::cout << "optiune invalida!\n";
         }
     } while (optiune != 0);
@@ -78,7 +80,7 @@ void Meniu::meniuAdauga() {
         std::getline(std::cin, telefon);
         std::cout << "adresa livrare: "; 
         std::getline(std::cin, adresa);
-        utilizatori.push_back(new Client(nume, telefon, adresa));
+        repoUtilizatori.adauga(std::make_shared<Client>(nume, telefon, adresa));
         std::cout << "client adaugat!\n";
     }
     else if (opt == 2) {
@@ -90,7 +92,7 @@ void Meniu::meniuAdauga() {
         std::getline(std::cin, telefon);
         std::cout << "vehicul: "; 
         std::getline(std::cin, vehicul);
-        utilizatori.push_back(new Curier(nume, telefon, vehicul));
+        repoUtilizatori.adauga(std::make_shared<Curier>(nume, telefon, vehicul));
         std::cout << "curier adaugat!\n";
     }
     else if (opt == 3) {
@@ -100,7 +102,7 @@ void Meniu::meniuAdauga() {
         std::getline(std::cin, nume);
         std::cout << "adresa: ";          
         std::getline(std::cin, adresa);
-        restaurante.push_back(new Restaurant(nume, adresa));
+        repoRestaurante.adauga(std::make_shared<Restaurant>(nume, adresa));
         std::cout << "restaurant adaugat!\n";
     }
     else {
@@ -119,34 +121,36 @@ void Meniu::meniuModifica() {
     std::cout << "\n";
  
     if (opt == 1) {
-        std::vector<Client*> clienti;
-        for (Utilizator* u : utilizatori)
-            if (Client* c = dynamic_cast<Client*>(u)) 
-                clienti.push_back(c);
- 
-        if (clienti.empty()) { 
+        auto utilizatori = repoUtilizatori.getElemente();
+        if(utilizatori.empty()) {
             std::cout << "nu exista clienti!\n"; return;
         }
- 
-        for (int i = 0; i < (int)clienti.size(); i++) { 
-            std::cout << " " << i << ". "; clienti[i]->afisare(); 
+
+        for (size_t i = 0; i < utilizatori.size(); i++) {
+            if(std::dynamic_pointer_cast<Client>(utilizatori[i])) {
+                std::cout << " " << i << ". "; utilizatori[i]->afisare();
+            }
         }
  
         int idx; 
         std::cout << "selecteaza client (index): "; 
         std::cin >> idx;
-        if (idx < 0 || idx >= (int)clienti.size()) { 
-            std::cout << "Index invalid!\n"; return; 
+        if (idx < 0 || idx >= (int)utilizatori.size()) { 
+            std::cout << "index invalid!\n"; return; 
         }
 
-        std::cout << "adresa curenta: " << clienti[idx]->getAdresaLivrare() << "\n";
-        
-        std::string adresaNoua;
-        std::cin.ignore();
-        std::cout << "adresa noua: "; 
-        std::getline(std::cin, adresaNoua);
-        clienti[idx]->setAdresaLivrare(adresaNoua);
-        std::cout << "adresa actualizata!\n";
+        auto c = std::dynamic_pointer_cast<Client>(utilizatori[idx]);
+        if(c) {
+            std::cout << "adresa curenta: " << c->getAdresaLivrare() << "\n";
+            std::string adresaNoua;
+            std::cin.ignore();
+            std::cout << "adresa noua: "; 
+            std::getline(std::cin, adresaNoua);
+            c->setAdresaLivrare(adresaNoua);
+            std::cout << "adresa actualizata!\n";
+        } else {
+            std::cout << "utilizatorul selectat nu este un client!\n";
+        }
     }
     else {
         std::cout << "optiune invalida!\n";
@@ -165,48 +169,40 @@ void Meniu::meniuSterge() {
     std::cout << "\n";
  
     if (opt == 1) {
-        if (utilizatori.empty()) { 
+        if (repoUtilizatori.getElemente().empty()) { 
             std::cout << "nu exista utilizatori!\n"; 
             return; 
         }
  
-        for (int i = 0; i < (int)utilizatori.size(); i++) { 
-            std::cout << " " << i << ". "; 
-            utilizatori[i]->afisare(); 
-        }
+        repoUtilizatori.afiseazaToate();
  
         int idx; 
         std::cout << "selecteaza utilizatorul de sters (index): "; 
         std::cin >> idx;
-        if (idx < 0 || idx >= (int)utilizatori.size()) { 
-            std::cout << "Index invalid!\n"; 
-            return;
-        }
- 
-        delete utilizatori[idx];
-        utilizatori.erase(utilizatori.begin() + idx);
-        std::cout << "utilizator sters!\n";
+
+        if (repoUtilizatori.sterge(idx)) { 
+            std::cout << "utilizator sters!\n";
+        } else {
+            std::cout << "index invalid!\n";
+        } 
     }
     else if (opt == 2) {
-        if (restaurante.empty()) { 
+        if (repoRestaurante.getElemente().empty()) { 
             std::cout << "nu exista restaurante!\n"; 
             return; 
         }
- 
-        for (int i = 0; i < (int)restaurante.size(); i++)
-            std::cout << " " << i << ". " << restaurante[i]->getNume() << "\n";
+
+        repoRestaurante.afiseazaToate();
  
         int idx; 
         std::cout << "selecteaza restaurantul de sters (index): "; 
         std::cin >> idx;
-        if (idx < 0 || idx >= (int)restaurante.size()) { 
-            std::cout << "Index invalid!\n"; 
-            return; 
-        }
- 
-        delete restaurante[idx];
-        restaurante.erase(restaurante.begin() + idx);
-        std::cout << "restaurant sters!\n";
+
+        if (repoRestaurante.sterge(idx)) { 
+            std::cout << "restaurant sters!\n";
+        } else {
+            std::cout << "index invalid!\n";
+        } 
     }
     else {
         std::cout << "optiune invalida!\n";
@@ -227,44 +223,60 @@ void Meniu::meniuAfiseaza() {
     std::cout << "\n";
  
     if (opt == 1) {
-        if (utilizatori.empty()) { 
-            std::cout << "nu exista utilizatori!\n"; 
-            return; 
-        }
-        std::cout << "UTILIZATORI:\n";
-        for (const Utilizator* u : utilizatori) std::cout << *u;
+        std::cout << "UTILIZATORI:\n"; 
+        repoUtilizatori.afiseazaToate(); 
     }
     else if (opt == 2) {
-        if (restaurante.empty()) { 
-            std::cout << "nu exista restaurante!\n"; 
-            return; 
-        }
         std::cout << "RESTAURANTE:\n";
-        for (const Restaurant* r : restaurante) {
-            r->afisare();
-            std::cout << "nr produse in meniu: " << r->getProduse().size() << "\n";
-        }
+        repoRestaurante.afiseazaToate();
     }
     else if (opt == 3) {
-        if (comenzi.empty()) { 
-            std::cout << "nu exista comenzi!\n"; 
-            return; 
-        }
         std::cout << "COMENZI:\n";
-        for (const Comanda* c : comenzi) c->afisare();
+        repoComenzi.afiseazaToate();
     }
     else if (opt == 4) {
-        if (recenzii.empty()) { 
-            std::cout << "nu exista recenzii!\n"; 
-            return; 
-        }
         std::cout << "RECENZII:\n";
-        for (const Evaluare* e : recenzii) {
-            std::cout << "[nota: " << e->getNota() << "/5] ";
-            e->afisare();
-        }
+        repoRecenzii.afiseazaToate();
     }
     else {
         std::cout << "optiune invalida!\n";
     }
+}
+
+void Meniu::salveazaDate() {
+    nlohmann::json j;
+
+    // salvam toti utilizatorii
+    j["utilizatori"] = nlohmann::json::array();
+    for(auto& u : repoUtilizatori.getElemente()) {
+        j["utilizatori"].push_back(u->toJson());
+    }
+
+    // scriem in fisier
+    std::ofstream file("baza_de_date.json");
+    file << j.dump(4); // 4 spatii
+    std::cout << "\n DATELE au fost salvate cu succes!\n";
+}
+
+void Meniu::incarcaDate() {
+    std::ifstream file("baza_de_date.json");
+    if(!file.is_open()) {
+        std::cout << "\nBaza de date este goala. Se porneste de la zero.\n";
+        return;
+    }
+
+    nlohmann::json j;
+    file >> j;
+
+    // citim utilizatorii
+    if(j.contains("utilizatori")) {
+        for(auto& item : j["utilizatori"]) {
+            if(item["tip"] == "client") {
+                repoUtilizatori.adauga(std::make_shared<Client>(item["nume"], item["telefon"], item["adresa"]));
+            } else if(item["tip"] == "curier") {
+                repoUtilizatori.adauga(std::make_shared<Curier>(item["nume"], item["telefon"], item["vehicul"]));
+            }
+        }
+    }
+    std::cout << "\nDatele au fost incarcate cu succes!\n";
 }

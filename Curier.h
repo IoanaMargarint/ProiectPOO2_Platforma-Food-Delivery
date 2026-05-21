@@ -12,4 +12,8 @@ public:
     ~Curier() override;
 
     void afisare() const override;
+
+    nlohmann::json toJson() const override;
+
+    void update(const std::string& mesaj) override;
 };

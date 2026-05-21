@@ -1,25 +1,26 @@
 #include "Comanda.h"
+#include <algorithm>
 
 int Comanda::contorComenzi = 0;
 
 Comanda::Comanda(Client* client, Curier* curier, Restaurant* restaurant) : client(client), curier(curier), restaurant(restaurant), pretTotal(0.0) {
     contorComenzi++;
     idComanda = contorComenzi;
+    status = "In curs de procesare";
 }
 
 Comanda::~Comanda() {
-    for (Produs* p : cosCumparaturi) delete p;
     cosCumparaturi.clear();
 }
 
-void Comanda::adaugaInCos(Produs* p) {
+void Comanda::adaugaInCos(std::shared_ptr<Produs> p) {
     cosCumparaturi.push_back(p);
     pretTotal += p->getPret();
 }
 
 void Comanda::calculeazaTotal() {
    pretTotal = 0.0;
-    for(const Produs* p : cosCumparaturi) {
+    for(const auto& p : cosCumparaturi) {
         double pretCurent = p->getPret();
         pretTotal = pretTotal + pretCurent;
     }
@@ -42,10 +43,38 @@ void Comanda::afisare() const {
         std::cout << " ( cosul este gol)\n";
     }
     else {
-        for(const Produs* p : cosCumparaturi) {
+        for(const auto& p : cosCumparaturi) {
             std::cout << "  - " << p->getNume() << " (" << p->getPret() << " RON)\n";
         }
     } 
 
 std::cout << "TOTAL DE PLATA: " << pretTotal << " RON\n";
+}
+
+void Comanda::adaugaObserver(IObserver* obs) {
+    if (obs != nullptr) {
+        observeri.push_back(obs);
+    }
+}
+
+void Comanda::notificaObserveri(const std::string& mesaj) const {
+    for (IObserver* obs : observeri) {
+        obs->update(mesaj);
+    }
+}
+
+void Comanda::setStatus(const std::string& noulStatus) {
+    status = noulStatus;
+    // cand schimbam statusul - trimitem mesaj tuturor
+    std::string mesajNotificare = "Statusul comenzii #" + std::to_string(idComanda) + " s-a schimbat in: " + status;
+    notificaObserveri(mesajNotificare);
+}
+
+void Comanda::aplicaDiscount(double procent) {
+    std::for_each(cosCumparaturi.begin(), cosCumparaturi.end(), [procent](std::shared_ptr<Produs>& p) {
+        double pretNou = p->getPret() - (p->getPret() * (procent / 100.0));
+        p->setPret(pretNou);
+    });
+
+    calculeazaTotal();
 }

@@ -18,5 +18,8 @@ public:
     std::string getNume() const;
     double getPret() const;
 
+    // setter pt pret (reducere)
+    void setPret(double pretNou) { pret = pretNou; }
+
     friend std::ostream& operator<<(std::ostream& out, const Produs& p);
 };

@@ -1,0 +1,28 @@
+{
+    "utilizatori": [
+        {
+            "adresa": "Bulevardul Unirii",
+            "nume": "Ana",
+            "telefon": "0711000000",
+            "tip": "client"
+        },
+        {
+            "adresa": "Bulevardul Aviatorilor",
+            "nume": "Mihai",
+            "telefon": "0723456789",
+            "tip": "client"
+        },
+        {
+            "nume": "Andrei",
+            "telefon": "0722123456",
+            "tip": "curier",
+            "vehicul": "bicicleta"
+        },
+        {
+            "nume": "Bogdan",
+            "telefon": "0733987654",
+            "tip": "curier",
+            "vehicul": "masina"
+        }
+    ]
+}
