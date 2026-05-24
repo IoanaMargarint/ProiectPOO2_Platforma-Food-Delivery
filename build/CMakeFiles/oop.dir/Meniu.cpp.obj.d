@@ -276,6 +276,7 @@ CMakeFiles/oop.dir/Meniu.cpp.obj: \
  C:\Users\Ioana\Desktop\poo\proiect2\ProiectPOO_Platforma-Food-Delivery\Comanda.h \
  C:\Users\Ioana\Desktop\poo\proiect2\ProiectPOO_Platforma-Food-Delivery\Client.h \
  C:\Users\Ioana\Desktop\poo\proiect2\ProiectPOO_Platforma-Food-Delivery\Curier.h \
+ C:\Users\Ioana\Desktop\poo\proiect2\ProiectPOO_Platforma-Food-Delivery\DiscountStrategy.h \
  C:\Users\Ioana\Desktop\poo\proiect2\ProiectPOO_Platforma-Food-Delivery\Evaluare.h \
  C:\Users\Ioana\Desktop\poo\proiect2\ProiectPOO_Platforma-Food-Delivery\EvaluareAplicatie.h \
  C:\Users\Ioana\Desktop\poo\proiect2\ProiectPOO_Platforma-Food-Delivery\EvaluareRestaurant.h \

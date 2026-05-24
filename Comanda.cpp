@@ -70,9 +70,13 @@ void Comanda::setStatus(const std::string& noulStatus) {
     notificaObserveri(mesajNotificare);
 }
 
-void Comanda::aplicaDiscount(double procent) {
-    std::for_each(cosCumparaturi.begin(), cosCumparaturi.end(), [procent](std::shared_ptr<Produs>& p) {
-        double pretNou = p->getPret() - (p->getPret() * (procent / 100.0));
+void Comanda::aplicaDiscount(const IDiscountStrategy* strategie) {
+    if(strategie == nullptr) {
+        return;
+    }   
+   
+    std::for_each(cosCumparaturi.begin(), cosCumparaturi.end(), [strategie](std::shared_ptr<Produs>& p) {
+        double pretNou = strategie->calculeazaPretNou(p->getPret());
         p->setPret(pretNou);
     });
 

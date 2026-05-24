@@ -551,6 +551,7 @@ CMakeFiles/oop.dir/Comanda.cpp.obj: C:/Users/Ioana/Desktop/poo/proiect2/ProiectP
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Client.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Comanda.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Curier.h \
+  C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/DiscountStrategy.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Observer.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Produs.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Restaurant.h \
@@ -2061,6 +2062,7 @@ CMakeFiles/oop.dir/Meniu.cpp.obj: C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Client.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Comanda.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Curier.h \
+  C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/DiscountStrategy.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Evaluare.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/EvaluareAplicatie.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/EvaluareComandaCompleta.h \
@@ -3058,6 +3060,7 @@ CMakeFiles/oop.dir/main.cpp.obj: C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Client.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Comanda.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Curier.h \
+  C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/DiscountStrategy.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Evaluare.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/EvaluareAplicatie.h \
   C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/EvaluareComandaCompleta.h \
@@ -3649,6 +3652,8 @@ C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/syslimits.h:
 C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/json.hpp:
 
 C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Curier.h:
+
+C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/DiscountStrategy.h:
 
 C:/Users/Ioana/Desktop/poo/proiect2/ProiectPOO_Platforma-Food-Delivery/Restaurant.h:
 

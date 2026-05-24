@@ -8,6 +8,7 @@
 #include "Comanda.h"
 #include "EvaluareAplicatie.h"
 #include "EvaluareComandaCompleta.h"
+#include "DiscountStrategy.h"
 
 int main() {
     Meniu* aplicatie = Meniu::getInstance();
@@ -32,11 +33,16 @@ int main() {
     comanda1->adaugaInCos(std::make_shared<Produs>("pizza Margherita", 46));
     comanda1->calculeazaTotal();
 
-    // lambda
+    // reducere
     std::cout << "total inainte de reducere: " << comanda1->getPretTotal() << " RON\n";
-    comanda1->aplicaDiscount(10.0);
+    DiscountProcentual reducere10(10.0);
+    comanda1->aplicaDiscount(&reducere10);
     std::cout << "total dupa reducere 10%: " << comanda1->getPretTotal() << " RON\n";
 
+    DiscountFidelitate reducereFixa(15.0);
+    comanda1->aplicaDiscount(&reducereFixa);
+    std::cout << "total dupa reducere de fideliatte (15 RON): " << comanda1->getPretTotal() << " RON\n";
+    
     // observer
     comanda1->adaugaObserver(c1.get());
     comanda1->adaugaObserver(cr1.get());
@@ -58,6 +64,8 @@ int main() {
         auto evalGresit = std::make_shared<EvaluareAplicatie>(10, "aplicatia merge bine", true);
         aplicatie->adaugaRecenzie(evalGresit);
 
+    } catch (const ExceptieNotaInvalida& e) {
+        std::cout << e.what() << "\n\n";
     } catch (const std::exception& e) {
         std::cout << "eroare: " << e.what() << "\n\n";
     }

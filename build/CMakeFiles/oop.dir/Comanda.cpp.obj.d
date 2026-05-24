@@ -269,4 +269,5 @@ CMakeFiles/oop.dir/Comanda.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/pstl/glue_numeric_defs.h \
  C:/msys64/ucrt64/include/c++/15.2.0/any \
  C:\Users\Ioana\Desktop\poo\proiect2\ProiectPOO_Platforma-Food-Delivery\Curier.h \
- C:\Users\Ioana\Desktop\poo\proiect2\ProiectPOO_Platforma-Food-Delivery\Restaurant.h
+ C:\Users\Ioana\Desktop\poo\proiect2\ProiectPOO_Platforma-Food-Delivery\Restaurant.h \
+ C:\Users\Ioana\Desktop\poo\proiect2\ProiectPOO_Platforma-Food-Delivery\DiscountStrategy.h

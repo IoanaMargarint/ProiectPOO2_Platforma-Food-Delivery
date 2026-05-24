@@ -7,6 +7,7 @@
 #include "Curier.h"
 #include "Restaurant.h"
 #include "Observer.h"
+#include "DiscountStrategy.h"
 
 class Comanda {
 private:
@@ -33,8 +34,8 @@ public:
    void adaugaInCos(std::shared_ptr<Produs> p);
    void calculeazaTotal();
 
-   // reducere - lambda
-   void aplicaDiscount(double procent);
+   // reducere
+   void aplicaDiscount(const IDiscountStrategy* strategie);
 
    void afisare() const;
 
